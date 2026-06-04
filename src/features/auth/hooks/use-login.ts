@@ -1,18 +1,18 @@
 import { useMutation } from "@tanstack/react-query";
-import { router } from "expo-router";
-import { authService } from "../services/auth.service";
 import { useAuthStore } from "../store/auth.store";
-import type { LoginCredentials } from "../types/auth.types";
+import { LoginCredentials } from "../types/auth.types";
+import { authService } from "../services/auth.service";
+import { router } from "expo-router";
 
 export function useLogin() {
-  const setSession = useAuthStore((s) => s.setSession);
+  const setTokens = useAuthStore((s) => s.setTokens);
 
   return useMutation({
     mutationFn: (credentials: LoginCredentials) =>
       authService.login(credentials),
-    onSuccess: ({ accessToken, user }) => {
-      setSession(accessToken, user);
+    onSuccess: ({ accessToken, refreshToken }) => {
+      setTokens(accessToken, refreshToken);
       router.replace("/(app)");
-    },
-  });
+    }
+  })
 }

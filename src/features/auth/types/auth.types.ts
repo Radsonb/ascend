@@ -3,13 +3,8 @@ export type LoginCredentials = {
   password: string;
 }
 
-export type AuthUser = {
-  id: string;
-  email: string;
-  name: string;
-}
-
 export type LoginResponse = {
   accessToken: string;
-  user: AuthUser;
+  refreshToken: string;
+  expiresIn: number;
 }
