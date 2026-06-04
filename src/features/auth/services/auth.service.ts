@@ -1,9 +1,10 @@
-import { api } from "@/lib/api";
+import { HttpClient } from "@/lib/api/HttpClient";
 import { LoginCredentials, LoginResponse } from "../types/auth.types";
 
-export const authService = {
+class AuthService {
   async login(credentials: LoginCredentials): Promise<LoginResponse> {
-    const { data } = await api.post<LoginResponse>('/auth/login', credentials);
-    return data;
-  },
+    return HttpClient.post<LoginResponse>('/auth', credentials);
+  }
 }
+
+export const authService = new AuthService();

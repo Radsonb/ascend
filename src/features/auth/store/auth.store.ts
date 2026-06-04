@@ -1,20 +1,27 @@
 import { create } from "zustand";
-import { AuthUser } from "../types/auth.types";
 
 type AuthState = {
-  token: string | null;
-  user: AuthUser | null;
+  accessToken: string | null;
+  refreshToken: string | null;
   isAuthenticated: boolean;
-  setSession: (token: string, user: AuthUser) => void;
+  setTokens: (accessToken: string, refreshToken: string) => void;
   clearSession: () => void;
-}
+};
 
 export const useAuthStore = create<AuthState>((set) => ({
-  token: null,
-  user: null,
+  accessToken: null,
+  refreshToken: null,
   isAuthenticated: false,
-  setSession: (token, user) =>
-    set({ token, user, isAuthenticated: true }),
+  setTokens: (accessToken, refreshToken) =>
+    set({
+      accessToken,
+      refreshToken,
+      isAuthenticated: true,
+    }),
   clearSession: () =>
-    set({ token: null, user: null, isAuthenticated: false }),
+    set({
+      accessToken: null,
+      refreshToken: null,
+      isAuthenticated: false,
+    }),
 }));
