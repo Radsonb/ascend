@@ -1,0 +1,22 @@
+export function parseBirthDate(value: string): string | null {
+  const trimmed = value.trim();
+
+  const brMatch = trimmed.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (brMatch) {
+    const [,day, month, year] = brMatch;
+    const date = new Date(Number(year), Number(month) - 1, Number(day));
+
+    if (Number.isNaN(date.getTime())) return null;
+
+    return date.toISOString().split('T')[0];
+  }
+
+  const isoMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoMatch) {
+    const date = new Date(trimmed);
+    if (Number.isNaN(date.getTime())) return null;
+    return trimmed;
+  }
+
+  return null;
+}

@@ -1,9 +1,5 @@
-import { View, Text } from "react-native";
+import { RegisterScreen } from "@/features/auth/components/register-screen";
 
-export default function RegisterScreen() {
-  return (
-    <View>
-      <Text>Register</Text>
-    </View>
-  );
+export default function RegisterRoute() {
+  return <RegisterScreen />
 }

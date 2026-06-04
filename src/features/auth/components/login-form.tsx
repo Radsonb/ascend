@@ -6,7 +6,7 @@ import { router } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { TextInput } from "@/components/ui/text-input";
-import { useLogin } from "../hooks/use-login";
+import { useLogin } from "../hooks/useLogin";
 
 export function LoginForm() {
   const [email, setEmail] = useState("seu@atleta.com");
